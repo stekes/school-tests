@@ -1,0 +1,71 @@
+<!doctype html><html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ευθύγραμμη κίνηση · Φυσική Α΄ Λυκείου</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:780px;padding:24px 16px 70px;background:#eff4f6;color:#152e43;font:17px/1.5 system-ui}header{background:#12354c;color:white;border-radius:20px;padding:24px}small,b{font-weight:700;letter-spacing:.04em;color:#00766d}small{color:#8defd7}h1{font-size:clamp(24px,5vw,36px);margin:8px 0}article,details,nav{background:white;border-radius:16px;padding:20px;margin:16px 0}nav{position:sticky;top:0;box-shadow:0 4px 15px #12354c14;padding:12px}button,select{font:inherit;padding:9px;border-radius:9px;border:1px solid #bbcdd4;background:white;color:inherit;cursor:pointer}button{background:#006c64;color:white;border:none}label{display:block;border:1px solid #ccdbe2;padding:10px;margin:6px 0;border-radius:9px;cursor:pointer}label:has(:checked){background:#e2f5f2;border-color:teal}input{accent-color:teal}textarea{width:100%;font:inherit;border:1px solid #bbcdd4;border-radius:8px;padding:8px}svg{display:block;width:100%;max-width:400px;margin:auto}output{font-weight:bold}aside{padding:10px;border-left:4px solid teal;background:#edf9f7}summary{cursor:pointer}progress{width:100%;height:8px;accent-color:teal}article{break-inside:avoid}@media print{nav,button,details{display:none}body,header{background:white;color:black;padding:0;font-size:13px}article,label{padding:4px}svg{width:260px}textarea{height:60px}}
+</style>
+<header><a style="color:#9df4dc;display:block;margin-bottom:14px" href="../../">← Τεστ Α΄ Λυκείου</a><small>Α΄ ΛΥΚΕΙΟΥ　 /　 ΦΥΣΙΚΗ</small><h1>Ευθύγραμμη κίνηση</h1>Κάθε τεστ έχει 4 ερωτήσεις θεωρίας και 8 θέματα Β΄. Διάλεξε απάντηση και αιτιολόγησε τα Β΄ εδώ ή στο τετράδιο. Υπολόγισε 40 λεπτά.</header>
+<nav><select id="version" aria-label="Τεστ"><option>1 · Επανάληψη</option><option>2 · Πρόκληση</option></select>　<output id="score"></output><progress max="12" value="0"></progress></nav>
+<details><summary>Υπενθύμιση τύπων</summary>Δx = x₂ − x₁ • Δt = t₂ − t₁ • s = άθροισμα απόλυτων μετατοπίσεων ανά τμήμα σταθερής φοράς.<p>Μέση αριθμητική ταχύτητα = s/Δt. Μέση διανυσματική ταχύτητα στον άξονα = Δx/Δt.</p>Με αρχική στιγμή 0, στην ΕΟΚ ισχύουν υ = σταθερή και x = x₀ + υt. Για σταθερή επιτάχυνση ισχύουν α = Δυ/Δt, υ = υ₀ + αt και x = x₀ + υ₀t + ½αt².<p>Κλίση x–t → υ. Κλίση υ–t → α. Στις καμπύλες παίρνουμε την κλίση της εφαπτομένης για τη στιγμιαία τιμή. Προσημασμένο εμβαδόν υ–t → Δx, α–t → Δυ. Κάτω από τον άξονα του χρόνου το εμβαδόν μετρά αρνητικά.</p></details>
+<main></main><button id="check">Έλεγχος και λύσεις</button> <button onclick="print()">Εκτύπωση</button> <button id="reset">Από την αρχή</button>
+<script>
+const data=[
+[
+['Η θερμοκρασία πέφτει από 12 °C σε 4 °C μεταξύ του 2ου και του 6ου λεπτού. Ποιος είναι ο μέσος ρυθμός μεταβολής της;','−2 °C/min|−8 °C/min|2 °C/min','Δθ/Δt = (4 − 12)/(6 − 2) = −2 °C/min.'],
+['Ένα σώμα βρίσκεται στη θέση −7 m. Τι γνωρίζουμε με βεβαιότητα;','Απέχει 7 m από την αρχή.|Κινείται προς τα αριστερά.|Έχει διανύσει 7 m.','Το πρόσημο της θέσης δείχνει σε ποια πλευρά της αρχής βρίσκεται. Η πορεία του παραμένει άγνωστη.'],
+['Στην ΕΟΚ με υ = −3 m/s ποιο είναι το διάγραμμα υ–t;','Οριζόντια ευθεία στο −3 m/s|Ευθεία με αρνητική κλίση|Οριζόντια ευθεία στο μηδέν','Η ταχύτητα διατηρεί την ίδια τιμή σε κάθε χρονική στιγμή.'],
+['Πότε μειώνεται το μέτρο της ταχύτητας;','Όταν υ και α έχουν αντίθετα πρόσημα|Όποτε α < 0|Όποτε υ < 0','Η επιτάχυνση με αντίθετη φορά από την ταχύτητα μειώνει το μέτρο της.'],
+['Ένα παιδί περπατά από x = −3 m στο +5 m και επιστρέφει μέχρι το +1 m. Βρες το ζεύγος (Δx, s).','(+4 m, 12 m)|(+4 m, 4 m)|(−2 m, 12 m)','Δx = 1 − (−3) = 4 m. Διανύει 8 m προς τα θετικά και 4 m προς τα αρνητικά, άρα s = 12 m.'],
+['Ποια εξίσωση περιγράφει το διάγραμμα θέσης σε μονάδες SI;','x = 6 − 2t|x = 6 − 3t|x = −2 + 6t','Η κλίση είναι (−2 − 6)/4 = −2 m/s και x₀ = 6 m. Άρα x = 6 − 2t.','x',[[0,6],[4,-2]]],
+['Ποδηλάτης κινείται 60 m προς τα θετικά σε 10 s και 20 m προς τα αρνητικά σε 10 s. Ποιες είναι κατά σειρά η μέση αριθμητική και η μέση διανυσματική ταχύτητα;','4 m/s και +2 m/s|2 m/s και +4 m/s|4 m/s και +4 m/s','Στα 20 s έχουμε s = 80 m και Δx = 40 m. Διαιρούμε καθεμία ποσότητα με 20 s.'],
+['Δύο σώματα έχουν εξισώσεις x₁ = −10 + 4t και x₂ = 20 − 2t (SI). Πού συναντιούνται;','+10 m|+5 m|+15 m','Στη συνάντηση −10 + 4t = 20 − 2t, άρα 6t = 30 και t = 5 s. Τότε x₁ = −10 + 20 = 10 m.'],
+['Ποια είναι η επιτάχυνση και η μετατόπιση στο διάστημα του γραφήματος;','2 m/s² και 24 m|2 m/s² και 16 m|2,5 m/s² και 40 m','Κλίση (10 − 2)/4 = 2 m/s². Το τραπέζιο έχει εμβαδόν (2 + 10)·4/2 = 24 m.','υ',[[0,2],[4,10]]],
+['Από θέση −5 m ένα σώμα ξεκινά από ηρεμία με σταθερή α = 3 m/s². Πού βρίσκεται στα 4 s;','+19 m|+24 m|+43 m','x = −5 + ½·3·4² = −5 + 24 = 19 m. Τα 24 m είναι η μετατόπιση.'],
+['Αυτοκίνητο με υ₀ = 20 m/s φρενάρει με σταθερή α = −4 m/s² μέχρι να σταματήσει. Πόσα μέτρα διανύει;','50 m|100 m|25 m','0 = 20 − 4t, άρα σταματά σε 5 s. Το τρίγωνο στο υ–t έχει εμβαδόν ½·5·20 = 50 m.'],
+['Πόση είναι η συνολική μετατόπιση από 0 έως 8 s;','24 m|32 m|16 m','Προσθέτουμε τα εμβαδά δύο τριγώνων και ενός ορθογωνίου. ½·2·4 + 4·4 + ½·2·4 = 24 m.','υ',[[0,0],[2,4],[6,4],[8,0]]]
+],
+[
+['Σε διάγραμμα x–t η γραμμή είναι οριζόντια στο x = 8 m για 3 s. Πόση είναι η ταχύτητα;','0 m/s|8 m/s|8/3 m/s','Η θέση μένει σταθερή. Η κλίση είναι μηδέν.'],
+['Ποιο μέγεθος δίνει το προσημασμένο εμβαδόν στο διάγραμμα α–t;','Μεταβολή ταχύτητας|Μετατόπιση|Τελική ταχύτητα σε κάθε περίπτωση','Για σταθερή α, Δυ = αΔt. Για να βρούμε την τελική ταχύτητα προσθέτουμε την αρχική.'],
+['Ένα σώμα έχει υ = −6 m/s και α = −2 m/s². Τι συμβαίνει εκείνη τη στιγμή;','Το μέτρο της ταχύτητας αυξάνεται.|Το μέτρο της ταχύτητας μειώνεται.|Το σώμα αλλάζει φορά.','Η ταχύτητα και η επιτάχυνση έχουν ίδια φορά. Η ταχύτητα γίνεται πιο αρνητική.'],
+['Ποια μορφή έχει η γραφική x–t για κίνηση από ηρεμία με σταθερή θετική επιτάχυνση;','Παραβολή με αυξανόμενη κλίση|Ανοδική ευθεία|Οριζόντια ευθεία','x = x₀ + ½αt². Η κλίση υ = αt αυξάνεται από το μηδέν.'],
+['Αυτοκίνητο καλύπτει το πρώτο μισό μιας διαδρομής με 10 m/s και το δεύτερο με 30 m/s. Ποια είναι η μέση αριθμητική ταχύτητα;','15 m/s|20 m/s|25 m/s','Για δύο ίσα τμήματα μήκους d, ο χρόνος είναι d/10 + d/30 = 2d/15. Άρα 2d/(2d/15) = 15 m/s.'],
+['Από το διάγραμμα θέσης βρες τη μέση αριθμητική ταχύτητα σε όλο το χρονικό διάστημα.','2 m/s|0 m/s|3 m/s','Διανύει 6 m, μένει ακίνητο για 2 s και διανύει άλλα 6 m. Έτσι s/Δt = 12/6 = 2 m/s. Η μέση διανυσματική είναι μηδέν.','x',[[0,-2],[2,4],[4,4],[6,-2]]],
+['Δύο σώματα ξεκινούν ταυτόχρονα από ηρεμία με σταθερές α₁ = 2α₂ > 0. Στον ίδιο χρόνο ποιος είναι ο λόγος s₁/s₂;','2|4|√2','Από s = ½αt² στον ίδιο χρόνο ο λόγος των διαστημάτων ισούται με α₁/α₂ = 2.'],
+['Το διάγραμμα δείχνει ταχύτητα. Βρες το ζεύγος (Δx, s) στα 6 s.','(+6 m, 10 m)|(+6 m, 6 m)|(+10 m, 10 m)','Η ταχύτητα μηδενίζεται στα 4 s. Τα τρίγωνα δίνουν +8 m και −2 m. Άρα Δx = 8 − 2 = 6 m και s = 8 + 2 = 10 m.','υ',[[0,4],[4,0],[6,-2]]],
+['Στη στιγμή 0 η ταχύτητα είναι −5 m/s. Με βάση το γράφημα, ποια είναι η ταχύτητα στα 4 s;','+3 m/s|+8 m/s|−13 m/s','Δυ = 2·4 = 8 m/s. Άρα υ = −5 + 8 = 3 m/s.','α',[[0,2],[4,2]]],
+['Σώμα κινείται σύμφωνα με x = 12 − 8t + t² (SI). Πού αλλάζει φορά;','−4 m|0 m|+4 m','Από τον συντελεστή του t² έχουμε α/2 = 1, άρα α = 2 m/s². Η υ = −8 + 2t αλλάζει πρόσημο στα 4 s. Τότε x = 12 − 32 + 16 = −4 m.'],
+['Δύο αυτοκίνητα φρενάρουν με την ίδια σταθερή επιβράδυνση. Το Α έχει διπλάσια αρχική ταχύτητα από το Β. Πόσο μεγαλύτερο διάστημα χρειάζεται το Α μέχρι να σταματήσει;','Τετραπλάσιο|Διπλάσιο|Ίσο','Ο χρόνος ακινητοποίησης υ₀/|α| διπλασιάζεται. Στο υ–t διπλασιάζονται βάση και ύψος του τριγώνου, άρα το εμβαδόν τετραπλασιάζεται.'],
+['Στη στιγμή 0 ένα σώμα Α περνά από την αρχή με σταθερή υ = 6 m/s. Τότε από το ίδιο σημείο ξεκινά από ηρεμία το Β με σταθερή α = 2 m/s² προς τα θετικά. Πότε ξανασυναντιούνται;','6 s|3 s|12 s','xΑ = 6t και xΒ = t². Από t(t − 6) = 0 κρατάμε t = 6 s, οπότε x = 36 m. Στα 3 s έχουν ίσες ταχύτητες αλλά διαφορετικές θέσεις.']
+]]
+function graph(k,p){
+if(!k)return ''
+let ys=p.map(a=>a[1]),hi=Math.max(0,...ys),lo=Math.min(0,...ys),X=t=>50+280*t/p.at(-1)[0],Y=y=>35+126*(hi-y)/(hi-lo)
+return `<svg viewBox="0 0 400 205" role="img" aria-label="${k} ως προς χρόνο. Σημεία ${p.map(a=>a.join(', ')).join(' και ')}"><g stroke="#b3cbd4" stroke-dasharray="4 3">${p.map(([t,y])=>`<path d="M50 ${Y(y)} H${X(t)} V${Y(0)}"/>`).join('')}</g><path stroke="#12354c" d="M50 24V174 M45 ${Y(0)}H349"/><text x="12" y="16">${k} (${k=='x'?'m':k=='υ'?'m/s':'m/s²'})</text><text x="353" y="${Y(0)+5}">t (s)</text><g text-anchor="end">${[...new Set([0,...ys])].map(y=>`<text x="40" y="${Y(y)+5}">${y}</text>`).join('')}</g><polyline fill="none" stroke="#00766d" stroke-width="3" points="${p.map(([t,y])=>X(t)+','+Y(y)).join(' ')}"/>${p.map(([t,y])=>`<circle fill="#00766d" cx="${X(t)}" cy="${Y(y)}" r="4"/><text x="${X(t)}" y="194" text-anchor="middle">${t}</text><path stroke="#678" stroke-dasharray="2 4" d="M${X(t)} ${Math.max(Y(y),Y(0))} V177"/>`).join('')}</svg>`
+}
+const main=document.querySelector('main'),bar=document.querySelector('progress'),version=document.querySelector('select'),score=document.querySelector('output'),check=document.querySelector('#check')
+let v=0
+function count(){let n=main.querySelectorAll(':checked').length;bar.value=n;score.textContent=n+'/12 απαντήσεις';return n}
+function start(){
+v=version.selectedIndex
+main.innerHTML=data[v].map(([q,o,s,k,p],i)=>{
+let a=o.split('|'),r=Math.floor(Math.random()*3)
+return `<article><b>${i<4?'Α'+(i+1):'Β'+(i-3)}</b><p>${q}</p>${graph(k,p)}${[0,1,2].map(j=>`<label><input type="radio" name="q${i}" value="${(j+r)%3}"> ${a[(j+r)%3]}</label>`).join('')}${i>=4?'<textarea placeholder="Αιτιολόγηση…" aria-label="Αιτιολόγηση"></textarea>':''}<aside hidden></aside></article>`
+}).join('')
+check.hidden=false;count();scrollTo(0,0)
+}
+main.onchange=()=>{if(!check.hidden)count()}
+function restart(){if(!check.hidden && (main.querySelector(':checked')||[...main.querySelectorAll('textarea')].some(a=>a.value))&&!confirm('Θα χαθούν οι απαντήσεις σου. Συνέχεια;'))version.selectedIndex=v;else start()}
+version.onchange=restart;document.querySelector('#reset').onclick=restart
+check.onclick=()=>{
+if(count()<12&&!confirm('Έχεις κενές απαντήσεις. Να εμφανιστούν οι λύσεις;'))return
+let total=0
+main.querySelectorAll('article').forEach((el,i)=>{
+let a=el.querySelector(':checked'),ok=a?.value==='0',box=el.querySelector('aside')
+total+=Number(ok);box.hidden=false
+if(!ok)box.style.cssText='background:#fff2df;border-color:#c66b14'
+box.innerHTML='<strong>'+(ok?'Σωστά':a?'Λάθος':'Χωρίς απάντηση')+' · '+data[v][i][1].split('|')[0]+'</strong><br>'+data[v][i][2]
+el.querySelectorAll('input,textarea').forEach(x=>x.disabled=true)
+})
+score.textContent=total+'/12 σωστές επιλογές';check.hidden=true;scrollTo(0,0)
+}
+start()
+</script></html>
